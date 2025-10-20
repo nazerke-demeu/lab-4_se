@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="layout/main.html">
+<div layout:fragment="mainFragment">
+    <h1 class="text-center">Новые заявки</h1>
+    <div class="row">
+        <div class="col-12">
+            <div class="card mb-3" th:each="request : ${requests}">
+                <div class="card-body">
+                    <h5 class="card-title text-danger" th:text="'|*(Новая) Заявка от ' + ${request.userName} + '|'"></h5>
+                    <p class="card-text">Курс: <span th:text="${request.courseName}"></span></p>
+                    <p class="card-text">Телефон: <span th:text="${request.phone}"></span></p>
+                    <p class="card-text">Комментарий: <span th:text="${request.commentary}"></span></p>
+                    <a th:href="@{'/details/' + ${request.id}}" class="btn btn-primary">Подробнее</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</html>
